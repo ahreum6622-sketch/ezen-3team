@@ -1409,6 +1409,12 @@ footer .wordmark{font:900 italic clamp(50px,14.5vw,250px)/.78 var(--sans);letter
 #nav .nav-user:hover{color:#121212}
 #nav .nav-user.in{color:#121212;font-size:max(14px,calc(10/1288*100vw))}
 #nav .nav-user+.nav-track{margin-left:0!important}
+
+/* Connecting 탭별 사람별 입구 버튼 (받는 사람·기업·보내는 사람) */
+#scale .sc2-btn{display:flex;width:max-content;align-items:center;gap:6px;margin-top:max(14px,calc(18/1900*100vw));padding:0 max(16px,calc(18/1900*100vw));height:max(36px,calc(40/1900*100vw));border-radius:999px;background:#D40511;color:#fff;text-decoration:none;font-weight:600;font-size:max(13px,calc(15/1900*100vw));letter-spacing:-.01em;transition:background .2s}
+#scale .sc2-btn svg{width:14px;height:14px;transition:transform .2s}
+#scale .sc2-btn:hover{background:#b0040e}
+#scale .sc2-btn:hover svg{transform:translateX(3px)}
 </style>
 <style>
 /* ── 로딩 화면 (E안: 운송장 출력) — 노란 화면에서 운송장이 뽑혀 나오고 바코드·번호가 찍힌 뒤 화면이 위로 올라감 ── */
@@ -1530,9 +1536,9 @@ function render(v){const k=v/100;wb.style.transform=`translateY(${(-100+100*Math
   <div class="ab-rows"><div class="ab-row ab-hd"><div>목적지</div><div>소요</div><div>픽업 마감</div><div>서비스</div><div>도착 예정</div></div><div class="ab-rows" id="abRows" style="padding:0"></div></div>
 </div></div>
       <div class="sc2-list" id="scList">
-        <div class="sc2-it on" data-i="0"><p class="t"><span class="cnw"><span class="cn">Connecting</span></span><span class="tt">People to People</span></p><div class="d"><p>국경과 거리에 관계 없이 개인에게 필요한 물품을 전달하고,<br>안정적인 배송 서비스를 통해 사람들의 일상을 지원합니다.</p></div></div>
-        <div class="sc2-it" data-i="1"><p class="t"><span class="cnw"><span class="cn">Connecting</span></span><span class="tt">Businesses to Markets</span></p><div class="d"><p>글로벌 물류 네트워크와 전문적인 운송 서비스를 기반으로<br>기업의 해외 시장 진출과 비즈니스 성장을 지원합니다.</p></div></div>
-        <div class="sc2-it" data-i="2"><p class="t"><span class="cnw"><span class="cn">Connecting</span></span><span class="tt">the World to Opportunities</span></p><div class="d"><p>국제 무역과 물류의 접근성을 확대하여 더 많은<br>경제적 기회를 창출하고 지속가능한 사회 발전에 기여합니다.</p></div></div>
+        <div class="sc2-it on" data-i="0"><p class="t"><span class="cnw"><span class="cn">Connecting</span></span><span class="tt">People to People</span></p><div class="d"><p>국경과 거리에 관계 없이 개인에게 필요한 물품을 전달하고,<br>안정적인 배송 서비스를 통해 사람들의 일상을 지원합니다.<a class="sc2-btn" href="track.html" onclick="event.stopPropagation()">배송 조회하기<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div></div>
+        <div class="sc2-it" data-i="1"><p class="t"><span class="cnw"><span class="cn">Connecting</span></span><span class="tt">Businesses to Markets</span></p><div class="d"><p>글로벌 물류 네트워크와 전문적인 운송 서비스를 기반으로<br>기업의 해외 시장 진출과 비즈니스 성장을 지원합니다.<a class="sc2-btn" href="#" onclick="event.stopPropagation();return false">기업 서비스 보기<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div></div>
+        <div class="sc2-it" data-i="2"><p class="t"><span class="cnw"><span class="cn">Connecting</span></span><span class="tt">the World to Opportunities</span></p><div class="d"><p>누구나 쉽게 해외로 보낼 수 있도록 발송 과정을 단순하게 만들어,<br>개인의 일상과 도전이 세계로 이어지는 기회를 지원합니다.<a class="sc2-btn" href="quote.html" onclick="event.stopPropagation()">택배 보내기<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></div></div>
       </div>
     </div></div>
   </div>
