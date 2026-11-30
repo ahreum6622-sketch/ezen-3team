@@ -11454,4 +11454,10 @@ html.pro.pro3.v2.v4 body .dy-transfer-modes label:not(:has(input:checked)):hover
 })();
 </script>
 <script src="common/ez-common.js"></script><style id="ez-merge">.pg-head .wrap.gm-hero{display:block!important}.gm-himg{display:none!important}</style>
+<style id="ez-stg-lock">.stg-item.is-todo{cursor:default!important}.stg-item.is-todo .stg-name{color:inherit}</style>
+<script id="ez-stg-lock-js">
+/* 통합: 왼쪽 단계 표시에서 아직 안 한 단계로 바로 건너뛰지 못하게 막음 (지난 단계로 돌아가기는 그대로) */
+(function(){function block(e){var it=e.target.closest&&e.target.closest('.stg-item');if(!it)return;if(it.classList.contains('is-todo')){e.preventDefault();e.stopImmediatePropagation();}}
+document.addEventListener('click',block,true);document.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')block(e)},true);})();
+</script>
 </body></html>
