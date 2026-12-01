@@ -1729,5 +1729,17 @@ html{scroll-behavior:smooth}
  #account .bz-act{flex-direction:column;align-items:flex-end}
 }
 </style>
+<style id="cl-hero-std-1201">
+/* 서브 히어로 공통 기준 = 발송하기·배송조회 (Claude 12/01)
+   제목 80px/700 · 자간 -3.2px · 줄간 80px / 설명 22px/400 · #555 · 줄간 33px / 제목→설명 20px
+   제목 위치: 화면 위에서 149px · 왼쪽 = 헤더 로고 선. 예전 값이 덮어쓰지 않게 :not(#_)로 우선순위를 높임 */
+@media (min-width:901px){
+  html body .gh-band:not(#_){display:none!important}
+  html body section.gh:not(#_){padding-top:149px!important}
+  html body section.gh .gh-in:not(#_),html body section.gh .gh-txt:not(#_){padding-top:0!important;margin-top:0!important}
+  html body section.gh h1:not(#_){font-size:80px!important;font-weight:700!important;letter-spacing:-3.2px!important;line-height:80px!important;margin:0!important}
+  html body section.gh .lead:not(#_){font-size:22px!important;font-weight:400!important;color:#555!important;line-height:33px!important;letter-spacing:normal!important;margin-top:20px!important}
+}
+</style>
 </body>
 </html>

@@ -2411,5 +2411,15 @@ html body #stage .page.C:not(.orig) section:is(.dl,.faq2) .sec-h .hl{display:inl
 html body #stage .page.C:not(.orig) section:is(.dl,.faq2) .sec-h.rv:not(.rv-in):not(.rv-up) .hl{clip-path:inset(-.15em 100% -.3em 0);transition:none}
 @media (prefers-reduced-motion:reduce){html body #stage .page.C:not(.orig) section:is(.dl,.faq2) :is(.sec-h,.sec-p).rv{opacity:1!important;transform:none!important;transition:none!important}html body #stage .page.C:not(.orig) section:is(.dl,.faq2) .sec-h .hl{clip-path:none!important;transition:none!important}}
 </style>
+<style id="cl-hero-std-1201">
+/* 서브 히어로 공통 기준 = 발송하기·배송조회 (Claude 12/01)
+   제목 80px/700 · 자간 -3.2px · 줄간 80px / 설명 22px/400 · #555 · 줄간 33px / 제목→설명 20px
+   제목 위치: 화면 위에서 149px · 왼쪽 = 헤더 로고 선. 예전 값이 덮어쓰지 않게 :not(#_)로 우선순위를 높임 */
+@media (min-width:901px){
+  html body #stage .page.C .mp-sec:not(#_),html body.compare #stage .page.C .mp-sec:not(#_){padding-top:149px!important}
+  html body #stage .page.C .mp-sec .ttl:not(#_){font-size:80px!important;font-weight:700!important;letter-spacing:-3.2px!important;line-height:80px!important;margin:0!important}
+  html body #stage .page.C .mp-sec .mp-sub:not(#_){font-size:22px!important;font-weight:400!important;color:#555!important;line-height:33px!important;letter-spacing:normal!important;margin-top:20px!important}
+}
+</style>
 </body>
 </html>
