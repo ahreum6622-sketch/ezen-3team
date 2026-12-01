@@ -1756,7 +1756,7 @@ ${header()}
 <section class="sec mp-sec"><div class="wrap mp-wrap grid">
   <div>
     <h1 class="ttl">My <span class="hl">Page</span></h1>
-  <p class="mp-sub">보낸 배송과 계정 정보를 관리합니다.</p>
+  <p class="mp-sub">보낸 배송과 계정 정보를 관리합니다.<a href="index.html" class="mp-out" id="mpOut">로그아웃</a></p>
     <div class="mp-vis" aria-hidden="true"></div>
     <div class="acc">${CATS.map((c,i)=>`
       <div class="ai" data-i="${i}">
@@ -2421,5 +2421,38 @@ html body #stage .page.C:not(.orig) section:is(.dl,.faq2) .sec-h.rv:not(.rv-in):
   html body #stage .page.C .mp-sec .mp-sub:not(#_){font-size:22px!important;font-weight:400!important;color:#555!important;line-height:33px!important;letter-spacing:normal!important;margin-top:20px!important}
 }
 </style>
+
+
+<style id="hs-1201-fix">
+/* 환서 12/01 피드백: 로그아웃 문구 크기·간격 (참고 시안 기준) */
+.page.C:not(.orig) .mp-sub .mp-out{font-size:.82em!important;margin-left:24px!important;vertical-align:baseline;color:#6f6c66!important}
+.page.C:not(.orig) .mp-sub .mp-out:hover{color:#121212!important}
+/* 환서 12/01 3차 피드백: 섹션 사이 간격 = 메인·기업고객 기준 (1440px에서 230px) */
+@media(min-width:901px){
+ html body:not(#z7):not(#z8):not(#z9) #stage .page.C .sec.dl{padding-top:calc(15.97vw + 195px)!important}
+ html body:not(#z7):not(#z8):not(#z9) #stage .page.C .sec.faq2{padding-top:calc(15.97vw + 61px)!important}
+}
+</style>
+<script id="hs-1201-fix-js">
+/* 환서 12/01 피드백: 마이페이지 로그인/로그아웃 = 헤더와 항상 같은 상태
+   - 로그인 상태: 헤더 '임자영님' + 화면 '로그아웃' → 누르면 로그아웃 후 메인으로
+   - 로그아웃 상태: 헤더 '로그인'만 보임 (화면 문구 숨김) → 헤더 '로그인' 누르면 로그인 */
+(function(){
+ var K='dhl-user',NAME='임자영';
+ function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+ function sync(){var a=document.getElementById('mpOut');if(!a)return;var u=get();
+   /* 로그아웃 상태에서는 화면 문구 숨김 (헤더 '로그인'만) */
+   if(!u){a.style.setProperty('display','none','important');return}
+   a.style.removeProperty('display');if(a.textContent!=='로그아웃')a.textContent='로그아웃';a.setAttribute('href','index.html')}
+ document.addEventListener('click',function(e){
+   var a=e.target.closest&&e.target.closest('#mpOut');
+   if(a){if(get()){try{localStorage.removeItem(K)}catch(_){}}   /* 로그아웃 → href(index.html)로 이동 */
+     else{e.preventDefault();try{localStorage.setItem(K,NAME)}catch(_){}location.reload()}return}
+   setTimeout(sync,30)});   /* 헤더 '로그인'을 눌렀을 때도 화면 문구 맞춤 */
+ new MutationObserver(sync).observe(document.documentElement,{childList:true,subtree:true});
+ addEventListener('pageshow',sync);addEventListener('storage',sync);
+ sync();
+})();
+</script>
 </body>
 </html>

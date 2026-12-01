@@ -888,24 +888,24 @@ main,#main{padding-top:84px}
   <!-- ===================== FAQ (녹화본) ===================== -->
   <section class="faq wrap reveal" id="secFaq" aria-labelledby="faqTitle">
     <div class="faq-head">
-      <h2 class="faq-title" id="faqTitle" lang="en">Need <span class="hl">Help?</span></h2>
+      <h2 class="faq-title" id="faqTitle" lang="en">Got <span class="hl">Questions?</span></h2>
       <p class="faq-desc">자주 막히는 부분을 모았습니다.</p>
     </div>
     <div class="acc" id="faq">
       <div class="acc-item is-open">
-        <h3><button type="button" class="acc-btn" aria-expanded="true" aria-controls="faq1" id="faqb1">운송장 번호는 어디에 있습니까?</button></h3>
+        <h3><button type="button" class="acc-btn" aria-expanded="true" aria-controls="faq1" id="faqb1">운송장 번호는 어디에 있어요?</button></h3>
         <div class="acc-panel" id="faq1" role="region" aria-labelledby="faqb1"><div><p>운송장 라벨 가운데에 있는 숫자 10자리입니다. 받는 분이라면 보낸 분이 보내 준 문자나 메일에서도 찾을 수 있습니다.</p></div></div>
       </div>
       <div class="acc-item">
-        <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="faq2" id="faqb2">조회 기록이 한참 그대로입니다.</button></h3>
+        <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="faq2" id="faqb2">조회 기록이 왜 한참 그대로예요?</button></h3>
         <div class="acc-panel" id="faq2" role="region" aria-labelledby="faqb2"><div><p>비행기로 옮겨지거나 통관을 기다리는 동안에는 기록이 한동안 멈춰 있을 수 있습니다. 하루가 지나도 그대로라면 고객센터에서 확인할 수 있습니다.</p></div></div>
       </div>
       <div class="acc-item">
-        <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="faq3" id="faqb3">통관 단계에서 더 넘어가지 않습니다.</button></h3>
+        <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="faq3" id="faqb3">통관 단계에서 왜 안 넘어가요?</button></h3>
         <div class="acc-panel" id="faq3" role="region" aria-labelledby="faqb3"><div><p>세관에서 서류나 관세를 요청한 경우일 수 있습니다. 안내받은 대로 서류를 내거나 관세를 내면 다음 단계로 넘어갑니다.</p></div></div>
       </div>
       <div class="acc-item">
-        <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="faq4" id="faqb4">받는 날짜나 장소를 바꿀 수 있습니까?</button></h3>
+        <h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="faq4" id="faqb4">받는 날짜나 장소를 바꿀 수 있어요?</button></h3>
         <div class="acc-panel" id="faq4" role="region" aria-labelledby="faqb4"><div><p>기사님이 출발하기 전까지는 조회 결과의 ‘배송 일정·장소 변경’에서 바꿀 수 있습니다.</p></div></div>
       </div>
     </div>
@@ -4188,5 +4188,27 @@ html body #main{min-height:100vh;min-height:100svh;box-sizing:border-box}
 })();
 </script>
 
+
+<style id="hs-1201-fix">
+/* 환서 12/01 피드백 ① Need Help 제목 → Got Questions? (크기는 배송조회 다른 제목과 같은 32px 그대로) */
+
+/* 환서 12/01 피드백 ② 완료 칸 '예정' 날짜: 위 날짜들과 같은 시작선·크기 */
+#stgList .stg-meta,#main .stg-meta{min-width:72px;text-align:left!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 환서 12/01 피드백 ③ 문의 모달: 맨 아래 접수 완료 문구를 왼쪽 정렬선에 맞춤 */
+.modal .demo-result{padding-left:0!important;padding-right:0!important}
+/* ===== 환서 12/01 3차 피드백 ===== */
+/* Got Questions? 제목·설명 = 기업고객 Key Benefits 크기 */
+html body:not(#z7):not(#z8):not(#z9) #secFaq .faq-title{font-size:48px!important;font-weight:800!important;letter-spacing:-1.68px!important;line-height:1.1!important;color:#0b0b0b!important}
+html body:not(#z7):not(#z8):not(#z9) #secFaq .faq-desc{font-size:17px!important;letter-spacing:.02em!important;line-height:1.55!important;color:#3a3833!important;margin-top:14px!important}
+@media(max-width:900px){html body:not(#z7):not(#z8):not(#z9) #secFaq .faq-title{font-size:34px!important}}
+/* Got Questions? 왼쪽 시작선: 조회 결과가 있을 때만 위 Manage Delivery 선에 맞춤 (조회 전 첫 화면에서는 Track with DHL 선 그대로) */
+@media(min-width:901px){html body.has-result:not(#z7):not(#z8):not(#z9) #secFaq{max-width:1360px!important;margin-left:auto!important;margin-right:auto!important;padding-left:36px!important;padding-right:36px!important;grid-template-columns:minmax(0,1fr) minmax(0,46%)!important}}
+/* 섹션 사이 간격 = 메인·기업고객 기준 (화면 폭의 약 16%, 1440px에서 230px) */
+@media(min-width:901px){
+ html body:not(#z7):not(#z8):not(#z9) #recentRow{padding-top:calc(15.97vw - 138px)!important}
+ html body:not(#z7):not(#z8):not(#z9) #secDetail{padding-top:calc(15.97vw - 25px)!important}
+ html body:not(#z7):not(#z8):not(#z9) #secFaq{padding-top:calc(15.97vw - 31px)!important}
+}
+</style>
 </body>
 </html>
